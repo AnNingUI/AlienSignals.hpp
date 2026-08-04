@@ -1,0 +1,4 @@
+option('build_module', type: 'boolean', value: true,
+  description: 'Build the C++20 module interface (requires Meson >= 1.3 and a module-capable compiler)')
+option('build_bench', type: 'boolean', value: false,
+  description: 'Build the benchmark executable')

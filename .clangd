@@ -1,0 +1,42 @@
+# ============================================================================
+# .clangd — clangd configuration for the AlienSignals project
+# ============================================================================
+# Requires compile_commands.json — run scripts/generate_compile_commands.sh
+# (or .ps1) once, or after moving the project / changing the toolchain.
+#
+# Module notes:
+#   - alien_signals.cppm is a self-contained C++20 module interface,
+#     GENERATED from alien_signals.hxx (scripts/generate_module.sh or .ps1;
+#     auto-run by scripts/build_module.sh or .ps1). clangd discovers it from
+#     compile_commands.json, builds the PCM on demand (-fmodule-output) and
+#     resolves `import alien_signals;` in test/module_demo.cpp via
+#     -fmodule-file=alien_signals=alien_signals.pcm.
+#   - Header-unit imports are deliberately avoided: clangd 22 crashes when
+#     loading a module PCM that imports a header unit (upstream bug), so the
+#     module interface is self-contained instead.
+#   - Headers (alien_signals.hxx) are parsed as plain C++20.
+#     The Windows SDK / MSVC STL include paths are auto-discovered by the
+#     clang toolchain.
+#   - After editing alien_signals.hxx run scripts/build_module.sh (or .ps1)
+#     to regenerate the module + PCM so clangd sees a fresh alien_signals.pcm.
+# ============================================================================
+
+CompileFlags:
+  CompilationDatabase: .
+  Compiler: clang++
+  Add:
+    - "-std=c++23"
+    - "-Wall"
+    - "-Wextra"
+    - "-pedantic"
+
+Diagnostics:
+  UnusedIncludes: None
+  ClangTidy:
+    Add: []
+
+Index:
+  Background: Build
+
+Hover:
+  ShowAKA: true
