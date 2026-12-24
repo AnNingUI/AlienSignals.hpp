@@ -145,6 +145,11 @@ if(ALIEN_SIGNALS_BUILD_TESTS)
   add_executable(alien_signals_test test/test_comprehensive.cpp)
   target_link_libraries(alien_signals_test PRIVATE alien_signals::alien_signals)
   add_test(NAME alien_signals.correctness COMMAND alien_signals_test)
+
+  # regression tests for the issues in ISSUES.zh.md
+  add_executable(alien_signals_test_fixes test/test_fixes.cpp)
+  target_link_libraries(alien_signals_test_fixes PRIVATE alien_signals::alien_signals)
+  add_test(NAME alien_signals.fixes COMMAND alien_signals_test_fixes)
   if(TARGET alien_signals_demo)
     add_test(NAME alien_signals.demo COMMAND alien_signals_demo)
   endif()

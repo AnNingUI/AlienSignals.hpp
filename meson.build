@@ -145,8 +145,9 @@ if build_module
 
       # Pre-build the standard headers as header units (gcc caches them in
       # gcm.cache/; consumers find them automatically).
-      gcc_hdrs = ['cstdint', 'cstddef', 'cstdlib', 'cstring', 'type_traits',
-                  'new', 'memory', 'utility', 'string_view', 'cstdio']
+      gcc_hdrs = ['concepts', 'cstddef', 'cstdint', 'cstdlib', 'cstring',
+                  'new', 'optional', 'string_view', 'type_traits', 'utility',
+                  'cstdio', 'memory']
       hu_targets = []
       foreach h : gcc_hdrs
         hu_targets += custom_target('hu_' + h,
@@ -209,6 +210,11 @@ endif
 alien_signals_test = executable('alien_signals_test', 'test/test_comprehensive.cpp',
   dependencies: [alien_signals_dep])
 test('alien_signals.correctness', alien_signals_test)
+
+# regression tests for the issues in ISSUES.zh.md
+alien_signals_test_fixes = executable('alien_signals_test_fixes', 'test/test_fixes.cpp',
+  dependencies: [alien_signals_dep])
+test('alien_signals.fixes', alien_signals_test_fixes)
 
 if build_module
   test('alien_signals.demo', alien_signals_demo)
